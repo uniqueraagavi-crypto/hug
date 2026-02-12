@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hug Day 🤗</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600;700&family=Monotype+corsiva:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+  scroll-behavior:smooth;
+}
+.special-message{
+  font-family: "Monotype Corsiva", cursive !important;
+  font-size: 24px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;   /* changed from height */
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;  /* allow content to grow */
+  padding:40px 0;
+  overflow-x:hidden;   /* allow vertical scroll */
+  overflow-y:auto;
+background: linear-gradient(-45deg, #7a0000, #7a0000, #b30000, #b30000);
+  background-size:400% 400%;
+  animation:gradient 10s ease infinite;
+  color:white;
+  text-align:center;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ✨ Headings Font */
+h1, h2 {
+  font-family:'Playfair Display', serif;
+  letter-spacing:1px;
+}
+
+/* ✨ Message Font */
+p, .hug-message {
+  font-family:'Monotype corsiva', cursive;
+  font-size:28px;
+}
+
+.page{
+  display:none;
+  max-width:650px;
+  padding:50px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.3);
+  position:relative;
+margin:40px 0;
+
+}
+
+.active{
+  display:block;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+button{
+  margin:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:15px;
+  background:white;
+  color:#ff4e6a;
+  transition:0.3s;
+  font-family:'Poppins',sans-serif;
+}
+
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.hug-message{
+  white-space:pre-line;
+  line-height:1.8;
+  margin-bottom:30px;
+  min-height:140px;
+  text-shadow:0 0 20px rgba(255,255,255,0.8);
+  transition:all 0.4s ease;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  animation:floatUp 8s linear infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0.8;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Long hug effect */
+.long-hug{
+  font-size:80px;
+  margin:20px 0;
+  transition:transform 1s ease;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Hug Day 🤗</h1>
+  <div class="hug-message" id="message"></div>
+  <button id="nextBtn" onclick="nextMessage()">Next Hug 💌</button>
+  <button id="xoxoBtn" style="display:none;" onclick="goToPage(2)">XOXO &lt;3</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1> Happy hug day, my love 🫶🏻 </h1>
+<p>Your hugs are my safe haven in a stormy world....<br>
+I never knew home until I found it in your arms 🥹 <br> 
+If a hug could convery how much I love you, <br> 
+I would hold you in my arms forever... <br>
+So do you wanna keep hugging me forever? 🥺</p>
+
+  <button onclick="goToPage(3)">Ofcourse 😍</button>
+  <button onclick="goToPage(3)">Can't deny you, cutie 😚</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+  <h1>I knew you would never say no to me, babe 💗</h1>
+  
+<p class="special-message">
+A warm hug from you is capable of turning a bad day into a magical one 😌 <br>
+No words can compare to the comfort I find in your arms, where every embrace feels like home <3 <br> 
+I am so lucky to be loved by you, and I can't wait for our next tight, long hug 🫂</p>
+
+  <button onclick="goToPage(4)">A lil surprise ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1> Hugs and Hugs only 💝</h1>
+  <p>Distance can't stop me from sending you a warm hug today. 🫂<br> 
+I may not be there to hold you, but you have all my love with you and for you always...♾️<br>
+Though we are apart, I'm sending a tight virtual hug to hold you close, Missing you! 😩 </p>
+
+  <div class="long-hug" id="hugEmoji">🤗</div>
+
+  <p>Press & Hold for a Long Hug</p>
+  <button id="holdBtn">Hold Me 🤍</button>
+
+  <br>
+  <button onclick="goToPage(5)">Send a virtual hug</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <p>Aww, that was the best hug ever 🥺🥺 <br>
+Your hug is my favorite place which I never want to leave...😌 <br>
+And i absolutely love how your hugs speak volumes without saying a word...🤭<br>
+Your hugs = my daily dose of happiness&lt;3 <br> 
+I love you ❤️</p>
+</div>
+
+<script>
+
+/* MESSAGE SECTION */
+const messages=[
+`In a world that feels heavy sometimes,
+I hope my hug becomes your safest place.
+The kind that says "I'm here"
+without needing any words.🥰`,
+
+`If my arms could reach you right now,
+they'd wrap around you slowly...
+holding you tight enough
+to silence every doubt in your heart.😉`,
+
+`Come here...
+No speeches. No explanations.
+Just a long, quiet hug
+where the whole world disappears.😚`,
+
+`Whenever life gets overwhelming,
+remember there's always a hug waiting for you here.
+No judgment. No conditions.
+Just warmth.😌`
+];
+
+let index=0;
+const messageBox=document.getElementById("message");
+const nextBtn=document.getElementById("nextBtn");
+const hugsforeverBtn=document.getElementById("hugsforeverBtn");
+
+function nextMessage(){
+  index++;
+
+  if(index < messages.length){
+    animateMessage(messages[index]);
+  }
+
+  if(index === messages.length-1){
+    nextBtn.style.display="none";
+
+    setTimeout(()=>{
+      xoxoBtn.style.display="inline-block";
+      xoxoBtn.style.opacity="0";
+      xoxoBtn.style.transform="scale(0.6)";
+      xoxoBtn.style.transition="all 0.6s ease";
+
+      setTimeout(()=>{
+        xoxoBtn.style.opacity="1";
+        xoxoBtn.style.transform="scale(1)";
+      },100);
+
+    },800);
+  }
+}
+
+function animateMessage(text){
+  messageBox.style.opacity="0";
+  messageBox.style.transform="scale(0.9)";
+
+  setTimeout(()=>{
+    messageBox.textContent=text;
+    messageBox.style.opacity="1";
+    messageBox.style.transform="scale(1.05)";
+    messageBox.style.textShadow="0 0 30px #fff, 0 0 50px #ff99cc";
+
+    setTimeout(()=>{
+      messageBox.style.transform="scale(1)";
+    },300);
+
+    createMiniHearts();
+
+  },400);
+}
+
+function createMiniHearts(){
+  for(let i=0;i<6;i++){
+    const mini=document.createElement("div");
+    mini.innerHTML="💗";
+    mini.style.position="absolute";
+    mini.style.left="50%";
+    mini.style.top="50%";
+    mini.style.fontSize="20px";
+    mini.style.pointerEvents="none";
+    mini.style.transition="all 1s ease";
+    document.body.appendChild(mini);
+
+    const angle=Math.random()*360;
+    const radius=100;
+
+    setTimeout(()=>{
+      mini.style.transform=`translate(${Math.cos(angle)*radius}px, ${Math.sin(angle)*radius}px)`;
+      mini.style.opacity="0";
+    },50);
+
+    setTimeout(()=>mini.remove(),1000);
+  }
+}
+
+animateMessage(messages[0]);
+
+/* PAGE SWITCH */
+function goToPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(20+Math.random()*25)+"px";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},400);
+
+/* PRESS & HOLD FEATURE */
+let holdTimer;
+const holdBtn=document.getElementById("holdBtn");
+const hugEmoji=document.getElementById("hugEmoji");
+
+holdBtn.addEventListener("mousedown",()=>{
+  holdTimer=setTimeout(()=>{
+    hugEmoji.style.transform="scale(1.8)";
+  },800);
+});
+
+holdBtn.addEventListener("mouseup",()=>{
+  clearTimeout(holdTimer);
+  hugEmoji.style.transform="scale(1)";
+});
+
+holdBtn.addEventListener("touchstart",()=>{
+  holdTimer=setTimeout(()=>{
+    hugEmoji.style.transform="scale(1.8)";
+  },800);
+});
+
+holdBtn.addEventListener("touchend",()=>{
+  clearTimeout(holdTimer);
+  hugEmoji.style.transform="scale(1)";
+});
+
+</script>
+
+</body>
+</html>
